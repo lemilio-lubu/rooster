@@ -1,6 +1,7 @@
-import { Search } from 'lucide-react';
+import { Search, Download } from 'lucide-react';
 import FamilyCard from '../ui/FamilyCard';
 import { formatDuration } from '../../utils/formatDuration';
+import { exportLogsToExcel } from '../../utils/exportToExcel';
 
 /**
  * @param {{ activeTab: string, searchTerm: string, setSearchTerm: Function, processedLogs: Array, employees: Array, setEmployees: Function, setSelectedEmployeeId: Function, setActiveTab: Function }} props
@@ -32,15 +33,29 @@ export default function ListPanel({
         <h3 className="font-semibold text-[18px] sm:text-[23px] text-[#343433] tracking-tight">
           {isLogs ? 'Registros de Actividad' : 'Gestión de Equipo'}
         </h3>
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#c6c6c6]" />
-          <input
-            type="text"
-            placeholder="Buscar..."
-            className="w-full bg-[#f8f7f4] border-none rounded-full py-2 pl-10 pr-4 text-[14px] outline-none focus:ring-1 focus:ring-[#ff3e00]"
-            value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-          />
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#c6c6c6]" />
+            <input
+              type="text"
+              placeholder="Buscar..."
+              className="w-full bg-[#f8f7f4] border-none rounded-full py-2 pl-10 pr-4 text-[14px] outline-none focus:ring-1 focus:ring-[#ff3e00]"
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+            />
+          </div>
+          {isLogs && (
+            <button
+              id="export-logs-excel"
+              onClick={() => exportLogsToExcel(filteredLogs)}
+              disabled={filteredLogs.length === 0}
+              title="Descargar registros en Excel"
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#00ca48] text-white text-[13px] font-semibold hover:bg-[#00b340] active:scale-95 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+            >
+              <Download className="w-4 h-4" />
+              <span className="hidden sm:inline">Exportar</span>
+            </button>
+          )}
         </div>
       </div>
 
